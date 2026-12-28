@@ -1,0 +1,14 @@
+[Unit]
+Description=Servicio de salud del servidor
+After=network.target
+
+[Service]
+User=health
+Environment=PORT={{ web_app_port }}
+ExecStart=/usr/bin/python3 /usr/local/bin/health.py
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

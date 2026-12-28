@@ -1,0 +1,6 @@
+---
+- name: Configurar el servidor web
+  hosts: web
+  become: true
+  roles:
+    - web

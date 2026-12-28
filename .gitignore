@@ -1,0 +1,6 @@
+.vm/
+.venv/
+*.qcow2
+*.log
+__pycache__/
+.ansible/

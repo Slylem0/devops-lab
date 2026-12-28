@@ -1,0 +1,34 @@
+---
+- name: Diagnosticar el servidor sin cambiar nada
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Pedir el estado de salud
+      ansible.builtin.uri:
+        url: http://127.0.0.1/health
+      register: health
+      failed_when: false
+
+    - name: Leer el estado de los servicios # noqa: command-instead-of-module
+      ansible.builtin.command: systemctl is-active nginx health
+      register: services
+      changed_when: false
+      failed_when: false
+
+    - name: Leer los últimos registros
+      ansible.builtin.command: journalctl -u health -u nginx -n 15 --no-pager
+      register: logs
+      changed_when: false
+
+    - name: Mostrar el resultado
+      ansible.builtin.debug:
+        msg:
+          - "HTTP {{ health.status }}"
+          - "{{ services.stdout_lines }}"
+          - "{{ logs.stdout_lines }}"
+
+    - name: Fallar si el servicio no responde
+      ansible.builtin.assert:
+        that: health.status == 200
+        fail_msg: El servicio está caído. Corre site.yml para repararlo.

@@ -1,0 +1,15 @@
+- name: Diagnosticar servidor
+  description: Revisa la salud, los servicios y los registros.
+  loglevel: INFO
+  executionEnabled: true
+  scheduleEnabled: true
+  nodeFilterEditable: false
+  sequence:
+    keepgoing: false
+    strategy: node-first
+    commands:
+      - script: |
+          #!/bin/bash
+          set -e
+          cd /lab/ansible
+          /opt/ansible/bin/ansible-playbook check.yml

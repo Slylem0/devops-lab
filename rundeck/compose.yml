@@ -1,0 +1,16 @@
+name: devops-lab
+services:
+  rundeck:
+    build: .
+    # Red del equipo: así Rundeck llega al puerto 2222 de la VM.
+    network_mode: host
+    environment:
+      # Solo escucha en este equipo, porque usa la clave inicial admin/admin.
+      RUNDECK_SERVER_ADDRESS: 127.0.0.1
+      RUNDECK_GRAILS_URL: http://127.0.0.1:4440
+    mem_limit: 1500m
+    volumes:
+      - ../:/lab:ro
+      - data:/home/rundeck/server/data
+volumes:
+  data:

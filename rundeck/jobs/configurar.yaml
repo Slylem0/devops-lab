@@ -1,0 +1,15 @@
+- name: Configurar servidor
+  description: Corre site.yml. Se puede repetir sin riesgo.
+  loglevel: INFO
+  executionEnabled: true
+  scheduleEnabled: true
+  nodeFilterEditable: false
+  sequence:
+    keepgoing: false
+    strategy: node-first
+    commands:
+      - script: |
+          #!/bin/bash
+          set -e
+          cd /lab/ansible
+          /opt/ansible/bin/ansible-playbook site.yml
